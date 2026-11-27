@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: weather-app
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn mysite.wsgi:application"
+    envVars:
+      - key: WEATHER_API_KEY
+        value: 6293222c13ef29a42f330fe8de8915b2
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: "weather-app.onrender.com"
+    autoDeploy: true
