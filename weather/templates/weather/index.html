@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather App</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1> Weather web</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="city" placeholder="Enter city" required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if weather_data %}
+        <div class="weather-box">
+            <h2>{{ weather_data.city_name }}, {{ weather_data.country_code }}</h2>
+            <p><strong>Temperature:</strong> {{ weather_data.temperature }}°C</p>
+            <p><strong>Feels Like:</strong> {{ weather_data.feels_like }}°C</p>
+            <p><strong>Humidity:</strong> {{ weather_data.humidity }}%</p>
+            <p><strong>Pressure:</strong> {{ weather_data.pressure }} hPa</p>
+            <p><strong>Wind:</strong> {{ weather_data.wind_speed }} m/s</p>
+            <p><strong>Weather:</strong> {{ weather_data.weather_description }}</p>
+
+            <img src="https://openweathermap.org/img/wn/{{ weather_data.icon }}@2x.png">
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
